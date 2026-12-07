@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: your name and a one-line description (shows in browser tab and search results) -->
+<title>Your Name – Your Role</title>
+<meta name="description" content="Portfolio of Your Name, a [developer/designer/writer] based in [city].">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --ink: #121a2b;
+    --muted: #55607a;
+    --line: #c9d0dc;
+    --accent: #2447d6;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1522; --ink: #eef1f7; --muted: #9aa5bd; --line: #2a3347; --accent: #8ea6ff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 1.125rem/1.65 var(--text);
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+
+  nav { padding: 1.5rem 0; display: flex; gap: 1.5rem; justify-content: flex-end; font-family: var(--display); font-weight: 500; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  /* Hero: the name is the one big moment on the page */
+  header.hero { padding: 4rem 0 5rem; }
+  h1 {
+    font: 800 clamp(3.5rem, 13vw, 8.5rem)/0.92 var(--display);
+    letter-spacing: -0.04em; margin: 0 0 2rem;
+  }
+  .hero p { max-width: 34rem; margin: 0; font-size: 1.3rem; color: var(--muted); }
+  .hero p strong { color: var(--ink); font-weight: 600; }
+
+  section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  h2 { font: 800 1.1rem/1.2 var(--display); margin: 0 0 2rem; letter-spacing: 0; }
+
+  /* Projects are rows, not cards */
+  .project { display: grid; grid-template-columns: 1fr; gap: .4rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  .project:first-of-type { padding-top: 0; }
+  .project h3 { font: 800 1.7rem/1.2 var(--display); letter-spacing: -0.02em; margin: 0; }
+  .project p { margin: 0; max-width: 40rem; }
+  .project .tags { color: var(--muted); font-size: .95rem; }
+  .project .links { display: flex; gap: 1.25rem; font-family: var(--display); font-weight: 500; font-size: 1rem; margin-top: .4rem; }
+  @media (min-width: 720px) {
+    .project { grid-template-columns: 14rem 1fr; gap: 0 2rem; }
+    .project h3 { grid-row: span 3; }
+  }
+
+  .about p { max-width: 38rem; margin: 0 0 1rem; }
+  .contact a.big { font: 800 clamp(1.6rem, 5vw, 2.6rem)/1.2 var(--display); letter-spacing: -0.02em; word-break: break-word; }
+  .contact ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: var(--display); font-weight: 500; }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; }
+
+  /* One page-load moment: the intro line fades in. Respects reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero p { animation: rise .8s .15s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- EDIT: your name and a short intro -->
+  <header class="hero">
+    <h1>Your Name</h1>
+    <p><strong>I build [what you make]</strong> for [who you make it for]. Currently [what you're doing now, e.g. studying at X, working at Y, or open to work].</p>
+  </header>
+
+  <!-- EDIT: replace these with your own 3–6 best projects. Copy a whole <article> block to add more. -->
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+
+    <article class="project">
+      <h3>Project one</h3>
+      <p>One or two sentences on what it does and the problem it solves.</p>
+      <div class="tags">HTML, CSS, JavaScript</div>
+      <div class="links">
+        <a href="https://example.com">Live site</a>
+        <a href="https://github.com/yourusername/project-one">Code</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Project two</h3>
+      <p>What you built, what you used, and what you learned or improved.</p>
+      <div class="tags">Python, Flask</div>
+      <div class="links">
+        <a href="https://github.com/yourusername/project-two">Code</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Project three</h3>
+      <p>Lead with the result if you can: faster, simpler, used by real people.</p>
+      <div class="tags">React, API</div>
+      <div class="links">
+        <a href="https://example.com">Live site</a>
+        <a href="https://github.com/yourusername/project-three">Code</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- EDIT: a short, honest paragraph about you -->
+  <section id="about" class="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <p>Write two or three sentences about your background and what you care about in your work.</p>
+    <p>Add one line about what you're learning or looking for next. <a href="resume.pdf">Download my resume</a>.</p>
+  </section>
+
+  <!-- EDIT: your email and links -->
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <a class="big" href="mailto:you@example.com">you@example.com</a>
+    <ul>
+      <li><a href="https://github.com/yourusername">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yourusername">LinkedIn</a></li>
+    </ul>
+  </section>
+
+  <footer>© <span id="yr">2026</span> Your Name</footer>
+</div>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>

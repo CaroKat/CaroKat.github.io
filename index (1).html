@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  HOW TO EDIT THIS FILE
+  ============================================================
+  Look for comments marked  ✏️ EDIT  – those are the parts you change.
+  Everything else (the STYLE section and structure) can stay as is
+  unless you want to change how the site looks.
+
+  The file has 3 parts:
+    1. <head>   – page title and settings (shows in the browser tab)
+    2. <style>  – colors, fonts and layout (the CSS)
+    3. <body>   – the actual content people read
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ✏️ EDIT: the text shown in the browser tab and in Google results -->
+<title>Your Name – Your Role</title>
+<!-- ✏️ EDIT: the short description shown under your link in Google results -->
+<meta name="description" content="Portfolio of Your Name, a [developer/designer/writer] based in [city].">
+
+<!-- Loads two free Google fonts. You can delete these 3 lines; the page falls back to Arial/Georgia. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     1. COLORS AND FONTS  ✏️ EDIT HERE to restyle the whole site
+     ------------------------------------------------------------
+     Each line is a "variable" used all over the page. Change a
+     color code here and it updates everywhere.
+     Tip: search "hex color picker" to find codes like #2455d6.
+     ============================================================ */
+  :root {
+    --bg:      #f0f5fc;  /* page background (very pale blue) */
+    --panel:   #cfe0f7;  /* the big blue block behind your name */
+    --ink:     #14284b;  /* main text (deep navy) */
+    --muted:   #52638a;  /* softer text, like nav links and footer */
+    --line:    #d0dcee;  /* thin divider lines between sections */
+
+    --accent:  #2455d6;  /* PRIMARY accent: links (bright blue) */
+    --accent2: #ff7a59;  /* ACCENT 2: coral – hover color and hero circle */
+    --accent3: #ffd45e;  /* ACCENT 3: sunny yellow – tags and email highlight */
+    --tag-bg:  #fff0b8;  /* background of the small skill tags */
+    --tag-ink: #4a3b00;  /* text color inside the skill tags */
+
+    /* Fonts: first name is used if available, the rest are backups */
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;  /* headings */
+    --text:    "Source Serif 4", Georgia, "Times New Roman", serif;          /* paragraphs */
+  }
+
+  /* DARK MODE: used automatically when a visitor's device is set to dark mode.
+     Same variables, darker values. You can leave this alone. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1730; --panel: #1b2c52; --ink: #e8eefb; --muted: #9fb0d3; --line: #24355c;
+      --accent: #8fb0ff; --accent2: #ff9277; --accent3: #ffd45e;
+      --tag-bg: #3a3314; --tag-ink: #ffe9a0;
+    }
+  }
+
+  /* ============================================================
+     2. GENERAL STYLES (rarely need editing)
+     ============================================================ */
+  * { box-sizing: border-box; }               /* makes sizing predictable */
+  html { scroll-behavior: smooth; }           /* nav links glide to sections */
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 1.125rem/1.65 var(--text);          /* size / line height / font */
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent2); }                         /* links turn coral on hover */
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; } /* keyboard focus ring */
+  ::selection { background: var(--accent3); color: #14284b; } /* highlight color when selecting text */
+
+  /* .wrap keeps content in a centered column. Change 880px to make the page wider or narrower. */
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- Top navigation ---------- */
+  nav { padding: 1.5rem 0; display: flex; gap: 1.5rem; justify-content: flex-end; font-family: var(--display); font-weight: 500; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--accent2); text-decoration: underline; }
+
+  /* ---------- Hero (the big blue block with your name) ---------- */
+  header.hero {
+    position: relative;                       /* lets the coral circle sit in the corner */
+    overflow: hidden;                         /* clips the circle to the rounded corners */
+    background: var(--panel);
+    border-radius: 32px;                      /* roundness of the corners; 0 = square */
+    padding: clamp(2rem, 6vw, 4.5rem);        /* space inside the block */
+    margin: .5rem 0 3rem;
+  }
+  /* Decorative coral circle in the corner. Delete this rule (and the
+     <span class="blob"> in the body) if you don't want it. */
+  .blob {
+    position: absolute; right: -60px; top: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: var(--accent2); opacity: .9;
+  }
+  h1 {
+    position: relative;                       /* keeps the name above the circle */
+    font: 800 clamp(3.5rem, 13vw, 8.5rem)/0.92 var(--display);  /* min size / scales with screen / max size */
+    letter-spacing: -0.04em;
+    margin: 0 0 2rem;
+  }
+  .hero p { position: relative; max-width: 34rem; margin: 0; font-size: 1.3rem; opacity: .9; }
+  .hero p strong { font-weight: 600; }
+
+  /* ---------- Sections (Work / About / Contact) ---------- */
+  section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  h2 { font: 800 1.1rem/1.2 var(--display); margin: 0 0 2rem; }
+
+  /* ---------- Project rows ---------- */
+  .project { display: grid; grid-template-columns: 1fr; gap: .4rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  .project:first-of-type { padding-top: 0; }
+  .project h3 { font: 800 1.7rem/1.2 var(--display); letter-spacing: -0.02em; margin: 0; }
+  .project p { margin: 0; max-width: 40rem; }
+
+  /* Skill tags: small yellow pills. They are a <ul> in the HTML. */
+  .tags { list-style: none; padding: 0; margin: .3rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tags li { background: var(--tag-bg); color: var(--tag-ink); font: 500 .85rem/1 var(--display); padding: .35rem .7rem; border-radius: 999px; }
+
+  .project .links { display: flex; gap: 1.25rem; font-family: var(--display); font-weight: 500; font-size: 1rem; margin-top: .4rem; }
+
+  /* On wider screens, put the project title on the left and details on the right */
+  @media (min-width: 720px) {
+    .project { grid-template-columns: 14rem 1fr; gap: 0 2rem; }
+    .project h3 { grid-row: span 3; }
+  }
+
+  /* ---------- About ---------- */
+  .about p { max-width: 38rem; margin: 0 0 1rem; }
+
+  /* ---------- Contact ---------- */
+  .contact a.big {
+    font: 800 clamp(1.6rem, 5vw, 2.6rem)/1.2 var(--display);
+    letter-spacing: -0.02em; word-break: break-word;
+    text-decoration: none;
+    background: linear-gradient(var(--accent3), var(--accent3)) 0 90% / 100% 0.3em no-repeat; /* yellow highlighter underline */
+  }
+  .contact ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: var(--display); font-weight: 500; }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; }
+
+  /* The intro line fades in once when the page loads.
+     Skipped automatically for visitors who prefer less motion. Delete this block to turn it off. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero p { animation: rise .8s .15s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: .9; transform: none; } }
+  }
+</style>
+</head>
+
+<body>
+<!-- ============================================================
+     3. PAGE CONTENT  ✏️ EDIT the text between the tags.
+     Only change words, not the <tags> or class="..." names.
+     ============================================================ -->
+<div class="wrap">
+
+  <!-- Top navigation. The #work, #about, #contact must match the section ids below. -->
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO ✏️ EDIT: replace "Your Name" and the intro sentence.
+       <strong> makes text bold. -->
+  <header class="hero">
+    <span class="blob" aria-hidden="true"></span>  <!-- the coral circle; safe to delete -->
+    <h1>Your Name</h1>
+    <p><strong>I build [what you make]</strong> for [who you make it for]. Currently [what you're doing now, e.g. studying at X, working at Y, or open to work].</p>
+  </header>
+
+  <!-- WORK ✏️ EDIT: your 3–6 best projects.
+       Each project is one <article> block. To ADD a project, copy everything from
+       <article class="project"> down to </article> and paste it below the last one.
+       To REMOVE one, delete its whole block. -->
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+
+    <!-- PROJECT 1 -->
+    <article class="project">
+      <h3>Project one</h3>                                           <!-- ✏️ project name -->
+      <p>One or two sentences on what it does and the problem it solves.</p>  <!-- ✏️ description -->
+      <ul class="tags">                                              <!-- ✏️ skills used: one <li> per tag -->
+        <li>HTML</li><li>CSS</li><li>JavaScript</li>
+      </ul>
+      <div class="links">
+        <a href="https://example.com">Live site</a>                  <!-- ✏️ link to the working project -->
+        <a href="https://github.com/yourusername/project-one">Code</a> <!-- ✏️ link to its GitHub repo -->
+      </div>
+    </article>
+
+    <!-- PROJECT 2 (no live site, so it only has a Code link; delete any link you don't need) -->
+    <article class="project">
+      <h3>Project two</h3>
+      <p>What you built, what you used, and what you learned or improved.</p>
+      <ul class="tags"><li>Python</li><li>Flask</li></ul>
+      <div class="links">
+        <a href="https://github.com/yourusername/project-two">Code</a>
+      </div>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="project">
+      <h3>Project three</h3>
+      <p>Lead with the result if you can: faster, simpler, used by real people.</p>
+      <ul class="tags"><li>React</li><li>API</li></ul>
+      <div class="links">
+        <a href="https://example.com">Live site</a>
+        <a href="https://github.com/yourusername/project-three">Code</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ABOUT ✏️ EDIT: two or three honest sentences about you.
+       Each <p>...</p> is one paragraph. -->
+  <section id="about" class="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <p>Write two or three sentences about your background and what you care about in your work.</p>
+    <!-- For the resume link to work, upload a file named resume.pdf to the same folder as this page.
+         No resume yet? Delete the sentence starting with <a href="resume.pdf"> -->
+    <p>Add one line about what you're learning or looking for next. <a href="resume.pdf">Download my resume</a>.</p>
+  </section>
+
+  <!-- CONTACT ✏️ EDIT: your email (change it in BOTH places on the first link) and social links -->
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <a class="big" href="mailto:you@example.com">you@example.com</a>
+    <ul>
+      <li><a href="https://github.com/yourusername">GitHub</a></li>       <!-- ✏️ your GitHub profile -->
+      <li><a href="https://www.linkedin.com/in/yourusername">LinkedIn</a></li> <!-- ✏️ your LinkedIn (or delete this line) -->
+    </ul>
+  </section>
+
+  <!-- FOOTER ✏️ EDIT: your name. The year updates by itself. -->
+  <footer>© <span id="yr">2026</span> Your Name</footer>
+</div>
+
+<!-- Tiny script that fills in the current year in the footer. Leave as is. -->
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
